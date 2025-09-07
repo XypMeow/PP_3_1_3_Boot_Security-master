@@ -20,5 +20,5 @@ public interface UserService {
 
     public void saveRole(Role role);
 
-    User findByName(String name);
+    User findByEmail(String email);
 }

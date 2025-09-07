@@ -28,8 +28,9 @@ public class DataInitializer implements CommandLineRunner {
         Role roleUser = getOrCreateRole("ROLE_USER");
         Role roleAdmin = getOrCreateRole("ROLE_ADMIN");
 
-        createUserIfNotExists("user", 25, "user", Set.of(roleUser));
-        createUserIfNotExists("admin", 30, "admin", Set.of(roleAdmin, roleUser));
+        // Исправленные вызовы — 6 аргументов
+        createUserIfNotExists("User", "Userov", "user@mail.ru", 25, "user", Set.of(roleUser));
+        createUserIfNotExists("Admin", "Adminov", "admin@mail.ru", 30, "admin", Set.of(roleAdmin, roleUser));
     }
 
     private Role getOrCreateRole(String roleName) {
@@ -41,17 +42,19 @@ public class DataInitializer implements CommandLineRunner {
         return role;
     }
 
-    private void createUserIfNotExists(String name, int age, String password, Set<Role> roles) {
-        if (!userRepository.existsByName(name)) {
+    private void createUserIfNotExists(String firstName, String lastName, String email, int age, String password, Set<Role> roles) {
+        if (!userRepository.existsByEmail(email)) {
             User user = new User();
-            user.setName(name);
+            user.setFirstName(firstName);
+            user.setLastName(lastName);
+            user.setEmail(email);
             user.setAge(age);
             user.setPassword(passwordEncoder.encode(password));
             user.setRoles(roles);
             userService.save(user);
-            System.out.println("✅ Создан пользователь: " + name);
+            System.out.println("✅ Создан пользователь: " + email);
         } else {
-            System.out.println("🟨 Пользователь уже существует: " + name);
+            System.out.println("🟨 Пользователь уже существует: " + email);
         }
     }
 }
